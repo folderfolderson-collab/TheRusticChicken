@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>The Rustic Chicken</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HAMBURGER -->
+<div id="hamburger">☰</div>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="hidden">
+    <div class="menu-header">The Rustic Chicken</div>
+    <div class="menu-item" onclick="goHome()">Home</div>
+    <div class="menu-item" onclick="openFilter()">Filter</div>
+    <div class="menu-item" onclick="openSearch()">Search</div>
+    <div class="menu-item" onclick="openSort()">Sort</div>
+
+    <div id="menuLogin" class="menu-item" onclick="openLogin()">Log In</div>
+
+    <div id="menuDashboard" class="menu-item hidden" onclick="openDashboard()">Vendor Dashboard</div>
+    <div id="menuAddItem" class="menu-item hidden" onclick="openAddItem()">Add Item</div>
+    <div id="menuProfile" class="menu-item hidden" onclick="openProfile()">Profile</div>
+    <div id="menuLogout" class="menu-item hidden" onclick="logout()">Logout</div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Vendor Login</h2>
+        <input id="loginName" placeholder="Vendor Name">
+        <input id="loginPass" type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <button class="secondary" onclick="closeLogin()">Close</button>
+    </div>
+</div>
+
+<!-- FILTER MODAL -->
+<div id="filterModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Filter by Vendor</h2>
+        <select id="vendorFilter" onchange="applyFilters()"></select>
+        <button class="secondary" onclick="clearFilter()">Clear</button>
+        <button class="secondary" onclick="closeFilter()">Close</button>
+    </div>
+</div>
+
+<!-- SEARCH MODAL -->
+<div id="searchModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Search</h2>
+        <input id="searchInput" placeholder="Search titles...">
+        <button onclick="applyFilters()">Apply</button>
+        <button class="secondary" onclick="clearSearch()">Clear</button>
+        <button class="secondary" onclick="closeSearch()">Close</button>
+    </div>
+</div>
+
+<!-- SORT MODAL -->
+<div id="sortModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Sort</h2>
+        <select id="sortSelect" onchange="applyFilters()">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="vendor">Vendor name</option>
+        </select>
+        <button class="secondary" onclick="closeSort()">Close</button>
+    </div>
+</div>
+
+<!-- VIEWER -->
+<div id="viewer" class="hidden">
+    <div id="viewerOverlay"></div>
+    <img id="viewerImg">
+    <div id="viewerMeta"></div>
+    <div id="viewerBack">‹</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <!-- FEED PAGE -->
+    <section id="feedPage">
+        <h1 class="title">The Rustic Chicken</h1>
+        <div id="activeFilters"></div>
+        <div id="feed" class="grid"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" class="hidden">
+        <h1 class="title">Vendor Dashboard</h1>
+
+        <button class="dashAddBtn" onclick="openAddItem()">+ Add New Item</button>
+
+        <div id="vendorHeader">
+            <img id="vendorAvatar" class="avatar" src="">
+            <div>
+                <h2 id="vendorName"></h2>
+                <span class="online-dot"></span>
+            </div>
+        </div>
+
+        <div id="stats">
+            <div>Posts: <span id="statPosts">0</span></div>
+            <div>Sold: <span id="statSold">0</span></div>
+        </div>
+
+        <h3>My Posts</h3>
+        <div id="myPosts"></div>
+    </section>
+
+    <!-- ADD ITEM PAGE -->
+    <section id="addItemPage" class="hidden">
+        <h1 class="title">Add Item</h1>
+
+        <label id="imagePicker">
+            <input type="file" id="postImage" accept="image/*" onchange="selectImage()">
+            <div id="imageButton">📷</div>
+        </label>
+
+        <img id="selectedImage" class="hidden" onclick="reselectImage()">
+
+        <input id="postTitle" placeholder="Item Title" class="hidden">
+
+        <div class="priceRow hidden">
+            <span>$</span>
+            <input id="postPrice" type="number" min="0" step="0.01">
+        </div>
+
+        <div id="quickPrices" class="hidden"></div>
+
+        <button id="postBtn" class="hidden" onclick="createPost()">Post Item</button>
+
+        <div id="postConfetti" class="confetti hidden"></div>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="profilePage" class="hidden">
+        <h1 class="title">Profile</h1>
+
+        <div class="profileAvatarWrap">
+            <img id="profileAvatarPreview" class="avatarLarge">
+        </div>
+
+        <label class="profileUpload">
+            <input type="file" id="avatarUpload" accept="image/*" onchange="uploadAvatar()">
+            <div class="uploadBox">Change Profile Picture</div>
+        </label>
+
+        <h3>Quick Prices</h3>
+        <div id="profileQuickPrices"></div>
+
+        <button onclick="saveQuickPrices()">Save Quick Prices</button>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

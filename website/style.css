@@ -1,0 +1,486 @@
+:root {
+    --bg: #0b0b0f;
+    --bg-alt: #15151c;
+    --accent: #ffb347;
+    --accent-soft: rgba(255,179,71,0.2);
+    --text: #f5f5f5;
+    --muted: #888;
+    --danger: #ff4d4d;
+    --success: #4dff88;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #1f1f2b, #050509);
+    color: var(--text);
+}
+
+/* HAMBURGER */
+
+#hamburger {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    font-size: 26px;
+    z-index: 100;
+    background: var(--bg-alt);
+    border-radius: 999px;
+    padding: 6px 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+/* SIDE MENU */
+
+#sideMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 100%;
+    background: rgba(10,10,16,0.98);
+    backdrop-filter: blur(10px);
+    z-index: 90;
+    box-shadow: 4px 0 16px rgba(0,0,0,0.7);
+}
+
+.menu-header {
+    padding: 18px;
+    font-weight: 700;
+    border-bottom: 1px solid #222;
+}
+
+.menu-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid #181820;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.menu-item:hover {
+    background: #1f1f2b;
+}
+
+/* MODALS */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 110;
+}
+
+.modal-content {
+    background: var(--bg-alt);
+    padding: 20px;
+    border-radius: 16px;
+    width: 85%;
+    max-width: 360px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #1f1f2b;
+    color: var(--text);
+}
+
+.modal-content button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-content button.secondary {
+    background: #2a2a36;
+    color: var(--text);
+}
+
+/* GENERAL */
+
+.hidden {
+    display: none !important;
+}
+
+main {
+    padding: 60px 16px 24px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#activeFilters {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* FEED GRID */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.card {
+    position: relative;
+    background: var(--bg-alt);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+    cursor: pointer;
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.7);
+}
+
+.card img.main-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+/* Vendor avatar on feed cards */
+
+.card-avatar {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.6);
+    object-fit: cover;
+    background: #222;
+}
+
+.card-body {
+    padding: 8px 10px 10px;
+    font-size: 12px;
+}
+
+.card-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* SOLD overlay */
+
+.card-sold-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.8));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--success);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 16px;
+}
+
+/* VIEWER */
+
+#viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#viewerOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+}
+
+#viewerImg {
+    position: relative;
+    max-width: 92%;
+    max-height: 70%;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.9);
+    z-index: 1;
+}
+
+#viewerMeta {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    z-index: 1;
+}
+
+#viewerBack {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    z-index: 1;
+    cursor: pointer;
+}
+
+/* DASHBOARD */
+
+#vendorHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #222;
+    object-fit: cover;
+}
+
+.online-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--success);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+#stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.dashAddBtn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+    border: none;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+#myPosts > div {
+    background: var(--bg-alt);
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#myPosts img.post-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#myPosts img.post-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 4px;
+}
+
+#myPosts button {
+    border: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.btn-sold {
+    background: var(--success);
+    color: #000;
+}
+
+.btn-delete {
+    background: var(--danger);
+    color: #000;
+}
+
+/* ADD ITEM */
+
+#imagePicker {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+#imageButton {
+    width: 150px;
+    height: 150px;
+    background: #1f1f2b;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.7);
+}
+
+#postImage {
+    display: none;
+}
+
+#selectedImage {
+    width: 150px;
+    height: 150px;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.7);
+}
+
+input, select {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    background: #1f1f2b;
+    color: var(--text);
+}
+
+.priceRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.priceRow span {
+    font-size: 18px;
+}
+
+#quickPrices button {
+    margin-right: 6px;
+    margin-bottom: 6px;
+    border-radius: 999px;
+    border: none;
+    padding: 4px 10px;
+    font-size: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    cursor: pointer;
+}
+
+#postBtn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 10% 20%, #ffb347 2px, transparent 0),
+        radial-gradient(circle at 80% 30%, #4dff88 2px, transparent 0),
+        radial-gradient(circle at 30% 80%, #ff4d4d 2px, transparent 0);
+    background-size: 120px 120px;
+    animation: confetti 0.7s ease-out forwards;
+    z-index: 130;
+}
+
+@keyframes confetti {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(40px); }
+}
+
+/* PROFILE */
+
+.profileAvatarWrap {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.avatarLarge {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profileUpload {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.uploadBox {
+    background: #1f1f2b;
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+}
+
+#profileQuickPrices input {
+    width: 70px;
+    margin-right: 6px;
+}
+
+/* UTIL */
+
+button {
+    font-family: inherit;
+}
